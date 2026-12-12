@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anmol Baunthiyal · Customer Experience Engineer</title>
+<meta name="claude:search" content="A personal portfolio for a customer experience engineer who troubleshoots data pipelines, APIs and cloud systems. Visitors see a big name intro, an animated data pipeline where failures appear at each stage and then fix themselves with a short label, plus experience, a completed pipeline project, a troubleshooting approach and grouped skills. Minimal white and green design with a charcoal dark mode.">
+<meta name="description" content="Anmol Baunthiyal, Customer Experience Engineer at Hevo Data. I solve complex problems across data pipelines, REST APIs, SQL and AWS, and I am building toward data engineering and AI engineering.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anmol Baunthiyal · Customer Experience Engineer">
+<meta property="og:description" content="I solve complex problems across data, APIs and cloud infrastructure.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007a47'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   DESIGN TOKENS: every colour, size and timing on the site
+   comes from this list. Change a value here to change it
+   everywhere.
+   ========================================================= */
+:root{color-scheme:light dark;
+ /* colour */
+ --bg:light-dark(#ffffff,#121614);
+ --ink:light-dark(#0b0b10,#eef2ef);
+ --soft:light-dark(#4a4a55,#a3aca6);
+ --mist:light-dark(#f2f8f4,#1a201d);
+ --line:light-dark(#e1e7e3,#2b332e);
+ --green:light-dark(#00a862,#2bd18a);       /* dots, borders, large accents */
+ --green-text:light-dark(#007a47,#2bd18a);  /* small text: passes 4.5:1 */
+ --red:light-dark(#c62f2f,#ff7a7a);
+ --shadow:0 10px 28px -16px light-dark(rgba(10,30,20,.35),rgba(0,0,0,.7));
+ --glow:0 0 0 3px color-mix(in srgb,var(--green) 14%,transparent),0 12px 28px -14px color-mix(in srgb,var(--green) 60%,transparent);
+ /* corners */
+ --r-sm:10px;--r-md:14px;--r-lg:20px;--r-pill:999px;
+ /* type: one family, Inter */
+ --t-xs:13px;--t-sm:15px;--t-md:17px;--t-lg:21px;
+ --h-stat:30px;--h3:clamp(22px,2.6vw,28px);--h2:clamp(28px,3.6vw,40px);--h1:clamp(34px,5.2vw,58px);
+ /* spacing */
+ --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:96px;
+ /* motion */
+ --fast:.2s ease;--ease:.25s cubic-bezier(.23,1,.32,1);--press:.12s cubic-bezier(.23,1,.32,1);--out:cubic-bezier(.23,1,.32,1);
+ /* breakpoints used below: 640px (phone) and 900px (tablet) */
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* the site's own toggle wins over any theme the page is embedded with */
+:root:root[data-mode=light]{color-scheme:light!important}:root:root[data-mode=dark]{color-scheme:dark!important}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-md)/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--s4)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:var(--s1)}
+.muted{color:var(--soft)}
+.eyebrow{font-size:var(--t-sm);color:var(--green-text);font-weight:600;margin:0 0 var(--s2)}
+
+/* ---------- Shared component: card ---------- */
+.card{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4);background:var(--bg);transition:transform var(--ease),box-shadow var(--ease),border-color var(--fast)}
+.card:focus-visible,.card:focus-within{border-color:var(--green);box-shadow:var(--glow)}
+@media(hover:hover) and (pointer:fine){.card:hover{border-color:var(--green);box-shadow:var(--glow)}}
+/* small tiles (focus labels, skills) share the exact same hover */
+.chip{padding:7px 12px;border-radius:var(--r-sm);font-size:var(--t-sm);cursor:default}
+
+/* ---------- Top bar ---------- */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:var(--s3)}
+.logo{font-weight:700;text-decoration:none;font-size:var(--t-md);letter-spacing:-.01em}
+.navr{display:flex;align-items:center;gap:var(--s2)}
+nav{display:flex;gap:var(--s1)}
+nav a{text-decoration:none;padding:10px 12px;border-radius:var(--r-sm);color:var(--soft);font-size:var(--t-sm);transition:background var(--fast),color var(--fast)}
+@media(hover:hover) and (pointer:fine){nav a:hover{color:var(--ink);background:var(--mist)}}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-pill);border:1px solid var(--line);background:none;cursor:pointer;transition:border-color var(--fast)}
+@media(hover:hover) and (pointer:fine){.icon-btn:hover{border-color:var(--green)}}
+.icon-btn{transition:border-color var(--fast),transform var(--press)}.icon-btn:active{transform:scale(.94)}
+#menu{display:none}
+@media(max-width:900px){
+ #menu{display:grid}
+ nav{display:flex;visibility:hidden;opacity:0;transform:translateY(-6px);transform-origin:top;transition:opacity .14s ease-out,transform .14s var(--out),visibility 0s .14s;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;padding:var(--s2) var(--s4) var(--s4);background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+ nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease-out,transform .2s var(--out),visibility 0s}
+ nav a{padding:14px 12px;font-size:var(--t-md);color:var(--ink);border-bottom:1px solid var(--line);border-radius:0}
+ nav a:last-child{border-bottom:0}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:var(--s6) 0 0}
+.status{display:flex;align-items:baseline;gap:var(--s2);font-size:clamp(16px,1.7vw,20px);color:var(--soft)}
+.dot{flex:none;align-self:center;width:8px;height:8px;border-radius:var(--r-pill);background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 20%,transparent)}
+.hero .name{font-size:clamp(52px,10vw,128px);font-weight:700;letter-spacing:-.05em;line-height:.95;margin-bottom:var(--s3)}
+.status b{font-weight:600;color:var(--ink)}
+.hero .statement{font-size:clamp(22px,2.8vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink);max-width:28ch;margin-top:var(--s5)}
+.hero p{color:var(--soft);max-width:60ch;margin:var(--s3) 0 0;font-size:var(--t-md)}
+.caps{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s4) 0 0;padding:0;list-style:none}
+.caps li{font-weight:500}
+
+/* pipeline stage */
+.stage{margin-top:var(--s6);background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+canvas{display:block;width:100%;height:clamp(340px,48vh,460px);cursor:pointer;touch-action:manipulation}
+
+/* ---------- Sections ---------- */
+section{padding:var(--s7) 0 0}
+section>.wrap>h2{font-size:var(--h2);margin-bottom:var(--s5)}
+.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s6);align-items:start}
+.about p{margin:0 0 var(--s3);max-width:62ch}
+.facts{display:grid;gap:var(--s3)}
+.fact b{display:block;font-size:var(--h-stat);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.fact span{color:var(--soft);font-size:var(--t-sm)}
+
+.jobs{position:relative}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--line)}
+.job .when{color:var(--soft);font-size:var(--t-sm)}
+.job .lvl{display:inline-block;margin-top:var(--s2);font-size:var(--t-xs);font-weight:600;color:var(--green-text)}
+.job h3{font-size:var(--t-lg);letter-spacing:-.01em}
+.job .co{color:var(--soft);margin:2px 0 var(--s2);font-size:var(--t-sm)}
+.job ul{margin:0;padding-left:18px;color:var(--soft)}
+.job li{margin:6px 0}
+
+.project{background:var(--mist);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(var(--s4),5vw,var(--s6))}
+.project-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s6)}
+.project h3{font-size:var(--h3)}
+.project p{color:var(--soft);margin:var(--s3) 0 0}
+.wip{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-pill);padding:6px 12px;margin-bottom:var(--s3)}
+.wip i{width:8px;height:8px;border-radius:var(--r-pill);background:var(--green)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-top:var(--s4);font-size:var(--t-sm)}
+.flow span{padding:8px 12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm)}
+.flow em{font-style:normal;color:var(--soft)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:var(--s5)}
+.feat{display:flex;flex-direction:column;gap:var(--s1)}
+.feat b{font-size:var(--t-md);font-weight:600}
+.feat p{margin:0;font-size:var(--t-sm)}
+@media(max-width:900px){.project-top{grid-template-columns:minmax(0,1fr);gap:var(--s3)}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.feats{grid-template-columns:minmax(0,1fr)}}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.how .card{display:flex;flex-direction:column;gap:var(--s2)}
+.how .n{width:28px;height:28px;display:grid;place-items:center;border-radius:var(--r-pill);background:var(--mist);border:1px solid var(--line);font-size:var(--t-xs);font-weight:700;color:var(--green-text)}
+.how b{font-size:var(--t-md)}
+.how p{margin:0;font-size:var(--t-sm);color:var(--soft)}
+.intro{max-width:62ch;color:var(--soft);margin:calc(-1 * var(--s3)) 0 var(--s5)}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.how{grid-template-columns:minmax(0,1fr)}}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s5) var(--s4)}
+.skills h3{font-size:var(--t-sm);color:var(--ink);font-weight:600;letter-spacing:0;margin-bottom:var(--s2)}
+.skills h3 small{font-weight:400;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s2)}
+
+.contact{padding:var(--s7) 0 var(--s6)}
+.contact h2{font-size:var(--h2);max-width:22ch;letter-spacing:-.03em}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s4);border-radius:var(--r-pill);border:1px solid var(--line);text-decoration:none;font-weight:500;background:var(--bg);font-size:var(--t-sm);cursor:pointer;transition:border-color var(--fast),transform var(--ease)}
+@media(hover:hover) and (pointer:fine){.btn:hover{border-color:var(--green);transform:translateY(-2px)}.btn:hover:active{transform:translateY(-1px) scale(.97)}}
+.btn:active{transform:scale(.97);transition-duration:.12s}
+.btn.main{background:var(--green-text);border-color:var(--green-text);color:var(--bg)}
+.btn.small{min-height:40px;padding:0 var(--s3)}
+/* contact: four equal cards in one grid, each = icon · label + value · action */
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s5)}
+.cto{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);min-height:84px;text-decoration:none;color:inherit;transition:transform var(--press),box-shadow var(--ease),border-color var(--fast)}
+a.cto:active,button.act:active{transform:scale(.98)}
+.cto .ico{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-sm);background:var(--mist);border:1px solid var(--line);color:var(--green-text)}
+.cto svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cto .txt{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;min-width:0}
+.cto small{font-size:var(--t-xs);color:var(--soft);font-weight:500}
+.cto b{font-size:var(--t-md);font-weight:600;overflow-wrap:break-word}
+.cto .act{justify-self:end;font-size:var(--t-sm);font-weight:600;color:var(--green-text);white-space:nowrap;padding:8px 14px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--bg);transition:transform var(--press),border-color var(--fast)}
+button.act{cursor:pointer;min-height:40px;min-width:96px;text-align:center}
+@media(hover:hover) and (pointer:fine){.cto:hover .act{border-color:var(--green)}}
+@media(max-width:640px){.links{grid-template-columns:minmax(0,1fr)}.cto{padding:14px var(--s3);gap:14px;min-height:76px}.cto b{font-size:var(--t-sm)}a.cto .act{display:none}a.cto{grid-template-columns:44px minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:var(--s4) 0;color:var(--soft);font-size:var(--t-xs)}
+.reveal{opacity:0}.reveal.in{opacity:1}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Breakpoints ---------- */
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr);gap:var(--s5)}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr);gap:var(--s1)}.facts{grid-template-columns:minmax(0,1fr)}section{padding-top:72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover,.btn:active,.btn:hover:active,.icon-btn:active,a.cto:active,button.act:active{transform:none}nav,nav.open{transform:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+ <a class="logo" href="#top" aria-label="Anmol Baunthiyal, back to top">AB</a>
+ <div class="navr">
+  <nav id="nav" aria-label="Main">
+   <a href="#about">About</a><a href="#work">Experience</a><a href="#project">Project</a><a href="#how">How I work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="icon-btn" id="theme" aria-label="Switch light or dark theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button class="icon-btn" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <h1 class="name">Anmol Baunthiyal</h1>
+ <div class="status"><span class="dot"></span><span>Customer Experience Engineer at Hevo Data · Bengaluru</span></div>
+ <p class="statement">I solve complex problems across data, APIs and cloud infrastructure.</p>
+ <p>I work at the intersection of technical support, data engineering and customer-facing problem solving, turning complex technical challenges into practical solutions.</p>
+ <ul class="caps" aria-label="Focus areas">
+  <li class="card chip">Data systems</li><li class="card chip">Cloud infrastructure</li><li class="card chip">Technical problem solving</li><li class="card chip">AI engineering</li>
+ </ul>
+</div>
+
+<div class="stage" id="pipeline">
+ <canvas id="pipe" aria-hidden="true"></canvas>
+ <p class="sr-only">Animated data pipeline: data flows from REST API, PostgreSQL, MySQL and DynamoDB through ingestion and transformation into Snowflake, Redshift and BigQuery. Common failures appear along the way and are fixed: 401 Unauthorized fixed by refreshing the token, a connection timeout fixed by allowlisting the IP, an invalid data type fixed with a type cast, a missing column fixed by updating the schema, and a delayed sync fixed by tuning the batch size.</p>
+</div>
+</div>
+
+<section id="about" class="reveal"><div class="wrap about">
+ <div>
+  <h2 style="font-size:var(--h2);margin-bottom:var(--s5)">About</h2>
+  <p>I joined Hevo Data as a technical intern in 2023 and learned how data moves from APIs and databases into warehouses. Today I handle the harder end of that work: production escalations where a pipeline breaks and nobody yet knows why.</p>
+  <p>Most of my day is investigation. I read logs and API responses, query the data, reproduce the issue, find the root cause and explain it clearly to customers and engineers.</p>
+  <p>I am now building deeper engineering skills in data engineering, and exploring AI engineering and forward-deployed roles. My API-to-warehouse pipeline project is the first step.</p>
+ </div>
+ <div class="facts">
+  <div class="fact card"><b>3+ years</b><span>in technical support and production troubleshooting</span></div>
+  <div class="fact card"><b>4 awards</b><span>Customer Champion (2×) and Support Star (2×)</span></div>
+  <div class="fact card"><b>SnowPro Core</b><span>Snowflake certification</span></div>
+ </div>
+</div></section>
+
+<section id="work" class="reveal"><div class="wrap">
+ <h2>Experience</h2>
+ <div class="jobs" id="jobs"></div>
+</div></section>
+
+<section id="project" class="reveal"><div class="wrap">
+ <h2>Featured project</h2>
+ <div class="project">
+  <div class="project-top">
+   <div>
+    <div class="wip"><i></i>Completed project</div>
+    <h3>API-to-warehouse data pipeline</h3>
+    <p>An end-to-end Python pipeline that pulls records from a REST API, validates them, loads only new or changed data into Snowflake, and checks with SQL that source and destination agree.</p>
+   </div>
+   <div>
+    <p class="eyebrow" style="margin-top:0">Data flow</p>
+    <div class="flow" aria-label="Data flow: REST API, then Python extract and validate, then incremental load, then Snowflake, then SQL checks">
+     <span>REST API</span><em>→</em><span>Python: extract &amp; validate</span><em>→</em><span>Incremental load</span><em>→</em><span>Snowflake</span><em>→</em><span>SQL checks</span>
+    </div>
+   </div>
+  </div>
+  <div class="feats" id="feats"></div>
+   </div>
+</div></section>
+
+<section id="how" class="reveal"><div class="wrap">
+ <h2>How I work</h2>
+ <p class="intro">The approach I use on production issues, from first report to written-up fix.</p>
+ <div class="how" id="howgrid"></div>
+</div></section>
+
+<section id="skills" class="reveal"><div class="wrap">
+ <h2>Technical skills</h2>
+ <div class="skills" id="skillgrid"></div>
+</div></section>
+
+<section id="contact" class="contact reveal"><div class="wrap">
+ <h2>Have a data, API or cloud problem? Get in touch.</h2>
+ <div class="links">
+  <div class="card cto">
+   <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+   <a class="txt" href="mailto:baunthiyalanmol@gmail.com"><small>Email</small><b>baunthiyalanmol@<wbr>gmail.com</b></a>
+   <button type="button" class="act" id="copy" aria-label="Copy email address" aria-live="polite">Copy</button>
+  </div>
+  <a class="card cto" href="tel:+919646636168">
+   <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+   <span class="txt"><small>Phone</small><b>+91 96466-36168</b></span>
+   <span class="act" aria-hidden="true">Call</span>
+  </a>
+  <a class="card cto" href="https://www.linkedin.com/in/anmolbaunthiyal/" rel="noopener" target="_blank">
+   <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span>
+   <span class="txt"><small>LinkedIn</small><b>in/anmolbaunthiyal</b></span>
+   <span class="act" aria-hidden="true">Open ↗</span>
+  </a>
+  <a class="card cto" href="resume.pdf" download="Anmol_Baunthiyal_Resume.pdf">
+   <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg></span>
+   <span class="txt"><small>Resume</small><b>Download PDF</b></span>
+   <span class="act" aria-hidden="true">Get ↓</span>
+  </a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Anmol Baunthiyal · Bengaluru, India</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* ---------- Content (edit these lists to update the site) ---------- */
+const jobs=[
+ {when:"Jul 2025 – Present",lvl:"Escalations and root cause analysis",role:"Customer Experience Engineer",pts:[
+  "Own complex production escalations across data pipelines, database connectivity, REST APIs and SaaS integrations",
+  "Find root causes with application logs, SQL, Grafana and Coralogix: ingestion failures, schema and configuration issues, connectivity errors",
+  "Investigate AWS-hosted sources (Amazon RDS PostgreSQL/MySQL, DynamoDB, EC2): authentication, networking and permissions",
+  "Give Engineering and Product reproduction steps, logs and evidence on escalations, and explain findings to customers in clear, actionable terms"]},
+ {when:"Aug 2023 – Jul 2025",lvl:"Ticket ownership and integration troubleshooting",role:"Associate Customer Experience Engineer",pts:[
+  "Technical point of contact for customer data integration and ETL issues, handling concurrent cases in Intercom within SLA",
+  "Troubleshot PostgreSQL, Snowflake and cloud integrations: connectivity, schemas, permissions and source-to-destination behaviour",
+  "Wrote knowledge articles in Confluence and Zendesk for recurring issues",
+  "Customer Champion (2×) and Support Star (2×)"]},
+ {when:"Feb 2023 – Aug 2023",lvl:"Learning the product",role:"Technical Intern",pts:[
+  "Learned how the platform moves data between sources and destinations, and supported investigations of REST API, database connectivity and pipeline issues"]}
+];
+const feats=[
+ {t:"API extraction",d:"Pulls records from a REST API with pagination and authentication."},
+ {t:"Validation & transformation",d:"Checks and cleans every record, and logs malformed ones instead of failing the run."},
+ {t:"Incremental loading",d:"Uses a timestamp watermark to load only new and changed records."},
+ {t:"Error handling & retries",d:"Detects API failures and retries safely without duplicating data."},
+ {t:"Data-quality checks",d:"SQL checks for record counts, duplicates and null values."},
+ {t:"Reconciliation",d:"Compares source and Snowflake totals after every load."}
+];
+const how=[
+ {t:"Understand the failure",d:"Clarify symptoms, impact, expected behaviour and scope before touching anything."},
+ {t:"Investigate",d:"Inspect logs, API responses, SQL query results, database state and metrics."},
+ {t:"Reproduce",d:"Isolate the issue and reproduce it where possible, so the cause can be proven."},
+ {t:"Find the root cause",d:"Separate the underlying cause from the visible symptom."},
+ {t:"Resolve or escalate",d:"Find a workaround or fix, and bring in Engineering with evidence when needed."},
+ {t:"Document and communicate",d:"Explain the outcome to the customer and write it up so the next person is faster."}
+];
+const skills=[
+ {h:"Programming",v:["Python","SQL"]},
+ {h:"Databases & warehousing",v:["PostgreSQL","MySQL","Snowflake","DynamoDB"]},
+ {h:"Cloud & infrastructure",v:["AWS","Amazon RDS","Amazon EC2","Linux","Command line"]},
+ {h:"Data & APIs",v:["REST APIs","ETL & data pipelines","Incremental ingestion","API authentication","Data validation"]},
+ {h:"Observability & troubleshooting",v:["Grafana","Coralogix","Application logs","Metrics analysis","Root cause analysis"]},
+ {h:"Developer & support tools",v:["Git","Jira","Confluence","Zendesk","Intercom"]},
+ {h:"AI",v:["Claude API","AI-assisted automation","Prompt engineering"]}
+];
+
+
+/* ---------- Render content ---------- */
+$('#jobs').innerHTML=jobs.map(j=>`<div class="job"><div><div class="when">${j.when}</div><span class="lvl">${j.lvl}</span></div><div><h3>${j.role}</h3><div class="co">Hevo Data · Bengaluru</div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`).join('');
+$('#feats').innerHTML=feats.map(f=>`<div class="feat card"><b>${f.t}</b><p class="muted">${f.d}</p></div>`).join('');
+$('#howgrid').innerHTML=how.map((h,i)=>`<div class="card"><span class="n">${i+1}</span><b>${h.t}</b><p>${h.d}</p></div>`).join('');
+$('#skillgrid').innerHTML=skills.map(g=>`<div class="${g.cls||''}"><h3>${g.h}${g.note?` <small>· ${g.note}</small>`:''}</h3><div class="tags">${g.v.map(t=>`<span class="card chip">${esc(t)}</span>`).join('')}</div></div>`).join('');
+
+/* ---------- Mobile menu ---------- */
+const nav=$('#nav'),menu=$('#menu');
+const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')};
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+nav.addEventListener('click',e=>{if(e.target.tagName==='A')setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* ---------- Theme toggle ---------- */
+const root=document.documentElement;
+const showingDark=()=>{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[255];return +m[0]<128};
+try{const saved=localStorage.getItem('mode');if(saved)root.dataset.mode=saved}catch{}
+$('#theme').onclick=()=>{const next=showingDark()?'light':'dark';root.dataset.mode=next;try{localStorage.setItem('mode',next)}catch{};draw()};
+
+/* ---------- Copy email ---------- */
+// swap the label with a short blurred crossfade so the change reads as one motion
+const swap=(b,t)=>{b.textContent=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)b.animate([{opacity:.3,filter:'blur(2px)'},{opacity:1,filter:'blur(0)'}],{duration:150,easing:'cubic-bezier(.23,1,.32,1)'})};
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('baunthiyalanmol@gmail.com');swap(b,'Copied ✓')}catch{swap(b,'Select it')}setTimeout(()=>swap(b,'Copy'),2000)};
+
+/* ---------- Fade sections in on scroll ---------- */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// fade one element up into place; with reduced motion, fade only
+const rise=(el,delay,dist=10,ms=320,blur=0)=>el.animate(calm?[{opacity:0},{opacity:1}]:blur?[{opacity:0,transform:`translateY(${dist}px)`,filter:`blur(${blur}px)`},{opacity:1,transform:'none',filter:'blur(0)'}]:[{opacity:0,transform:`translateY(${dist}px)`},{opacity:1,transform:'none'}],{duration:calm?200:ms,delay,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'});
+// each section's pieces appear one after another, with gaps that shrink (0, 55, 100, 135 ms...)
+const stagger=i=>Math.round(260*(1-Math.exp(-i/4.5)));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const sec=x.target;sec.classList.add('in');io.unobserve(sec);
+ [...sec.querySelectorAll('h2,.intro,.about p,.card:not(.chip),.job,.project-top,.skills>div,.later')].forEach((el,i)=>rise(el,stagger(i)))}),{threshold:.12});
+// one-time entrance for the name and intro
+[...document.querySelectorAll('.hero .name,.hero .status,.hero .statement,.hero .wrap>p:not(.statement),.caps')].forEach((el,i)=>rise(el,[0,90,170,230,280][i],8,560,i?2:5));
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const I={"postgresql": "M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z", "mysql": "M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z", "snowflake": "M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864", "googlebigquery": "M5.676 10.595h2.052v5.244a5.892 5.892 0 0 1-2.052-2.088v-3.156zm18.179 10.836a.504.504 0 0 1 0 .708l-1.716 1.716a.504.504 0 0 1-.708 0l-4.248-4.248a.206.206 0 0 1-.007-.007c-.02-.02-.028-.045-.043-.066a10.736 10.736 0 0 1-6.334 2.065C4.835 21.599 0 16.764 0 10.799S4.835 0 10.8 0s10.799 4.835 10.799 10.8c0 2.369-.772 4.553-2.066 6.333.025.017.052.028.074.05l4.248 4.248zm-5.028-10.632a8.015 8.015 0 1 0-8.028 8.028h.024a8.016 8.016 0 0 0 8.004-8.028zm-4.86 4.98a6.002 6.002 0 0 0 2.04-2.184v-1.764h-2.04v3.948zm-4.5.948c.442.057.887.08 1.332.072.4.025.8.025 1.2 0V7.692H9.468v9.035z"};
+/* ---------- The pipeline drawing ---------- */
+const cv=$('#pipe'),cx=cv.getContext('2d');
+const sources=[
+ {n:"REST API",ic:{txt:"{ }",c:"#0b0b10"}},
+ {n:"PostgreSQL",ic:{d:I.postgresql,c:"#4169E1"}},
+ {n:"MySQL",ic:{d:I.mysql,c:"#4479A1"}},
+ {n:"DynamoDB",ic:{s:"M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",c:"#4053D6"}}];
+const dests=[
+ {n:"Snowflake",ic:{d:I.snowflake,c:"#29B5E8"}},
+ {n:"Redshift",ic:{s:"M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4",c:"#8C4FFF"}},
+ {n:"BigQuery",ic:{d:I.googlebigquery,c:"#669DF6"}}];
+const ingIc={s:"M12 3v12M7 10l5 5 5-5M5 21h14",c:"#007a47"},trIc={s:"M3 7h13M13 4l3 3-3 3M21 17H8M11 14l-3 3 3 3",c:"#007a47"},monIc={s:"M3 3v18h18M7 15l4-4 3 3 5-6",c:"#007a47"};
+
+/* Incidents: each one breaks a stage, then fixes itself 1.8 s later.
+   They run once, in order through the flow, each time the pipeline first scrolls into view. */
+const incidents=[
+ {id:"source",err:"401 Unauthorized",fix:"Token refreshed"},
+ {id:"ingest",err:"Connection timeout",fix:"IP allowlisted"},
+ {id:"transform",err:"Invalid data type",fix:"Type cast added"},
+ {id:"warehouse",err:"Column not found",fix:"Schema updated"},
+ {id:"monitor",err:"Sync delayed",fix:"Batch size tuned"}];
+const BAD=1800,OK=1700,GAP=600,T=BAD+OK+GAP;   // milliseconds for each phase
+
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+// theme colours are read once and cached; re-read only when the theme changes (reading them every frame forces style recalcs)
+const C={};
+const readColors=()=>{for(const n of['--line','--green','--green-text','--red','--soft','--ink','--bg']){probe.style.color=`var(${n})`;C[n]=getComputedStyle(probe).color}};
+const col=n=>C[n]||(readColors(),C[n]);
+const refresh=()=>{readColors();draw()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refresh);
+new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-mode','style']});
+const paths=new Map(),P=s=>paths.get(s)||(paths.set(s,new Path2D(s)),paths.get(s));
+let W=0,H=0,parts=[],mouse={x:-999,y:-999},running=false,visible=false,clock=-900,last=0,tourOn=false;
+function size(){const dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);draw()}
+const spread=(arr,x,top,bot)=>arr.map((o,i)=>({...o,x,y:top+(bot-top)*i/(arr.length-1)}));
+function nodes(){const top=H*.2,bot=H*.86,mid=(top+bot)/2,narrow=W<600;
+ return{src:spread(sources,W*(narrow?.14:.1),top,bot),
+  ing:{n:narrow?"Ingest":"Ingestion",ic:ingIc,x:W*.37,y:mid},
+  tr:{n:narrow?"Transform":"Transformation",ic:trIc,x:W*.62,y:mid},
+  mon:{n:"Monitoring",ic:monIc,x:W*.495,y:H*.13},
+  dst:spread(dests,W*(narrow?.87:.9),top+(bot-top)/6,bot-(bot-top)/6)}}
+const bez=(a,b,t)=>{const mx=(a.x+b.x)/2,u=1-t;return{x:u*u*u*a.x+3*u*u*t*mx+3*u*t*t*mx+t*t*t*b.x,y:u*u*u*a.y+3*u*u*t*a.y+3*u*t*t*b.y+t*t*t*b.y}};
+// where each incident sits: leg 0 = source→ingest, 1 = ingest→transform, 2 = transform→warehouse
+const where={source:{leg:0,s:0,t:.55},ingest:{leg:1,t:.22},transform:{leg:2,t:.18},warehouse:{leg:2,d:0,t:.8},monitor:{mon:1}};
+const wt=id=>id==='source'&&W<600?.3:where[id].t;
+const segOf=(N,leg,s,d)=>leg===0?[N.src[s],N.ing]:leg===1?[N.ing,N.tr]:[N.tr,N.dst[d??1]];
+function pos(N,id){const w=where[id];if(w.mon)return{x:N.mon.x+30,y:N.mon.y};const[a,b]=segOf(N,w.leg,w.s??0,w.d);return bez(a,b,wt(id))}
+// which incident is showing now, and how far along it is
+function current(){if(clock<0)return null;const i=Math.floor(clock/T);if(i>=incidents.length){tourOn=false;return null}
+ const k=clock-i*T;if(k>=BAD+OK)return null;return{...incidents[i],bad:k<BAD,k}}
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top}});
+cv.addEventListener('pointerleave',()=>mouse={x:-999,y:-999});
+function spawn(){parts.push({s:Math.random()*sources.length|0,d:Math.random()*dests.length|0,t:0,leg:0,v:.004+Math.random()*.004,ox:0,oy:0})}
+function label(t,x,y,c,bold){cx.font=`${bold?600:500} 13px Inter, sans-serif`;cx.textAlign='center';cx.textBaseline='alphabetic';cx.fillStyle=c||col('--soft');cx.fillText(t,x,y)}
+// ring = {c: colour, a: 0..1}; the ring fades with the marker instead of popping
+function tile(p,ring){const w=22,ic=p.ic,sz=24;
+ cx.save();cx.shadowColor='rgba(0,0,0,.12)';cx.shadowBlur=8;cx.shadowOffsetY=2;cx.fillStyle='#fff';cx.beginPath();cx.roundRect(p.x-w,p.y-w,w*2,w*2,14);cx.fill();cx.restore();
+ cx.lineWidth=1;cx.strokeStyle=col('--line');cx.stroke();
+ if(ring&&ring.a>0){cx.save();cx.globalAlpha=ring.a;cx.lineWidth=2;cx.strokeStyle=ring.c;cx.stroke();cx.restore()}
+ cx.save();
+ if(ic.txt){cx.fillStyle=ic.c;cx.font='700 15px Inter, sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(ic.txt,p.x,p.y+1)}
+ else{cx.translate(p.x-sz/2,p.y-sz/2);cx.scale(sz/24,sz/24);if(ic.d){cx.fillStyle=ic.c;cx.fill(P(ic.d))}else{cx.strokeStyle=ic.c;cx.lineWidth=2;cx.lineCap=cx.lineJoin='round';cx.stroke(P(ic.s))}}
+ cx.restore();const on=ring&&ring.a>.5;label(p.n,p.x,p.y-w-9,on?col('--ink'):null,on)}
+// a marker: red "!" while broken, green tick once fixed, each with a short text label
+function marker(p,text,c,isOk,alpha,lift,id){
+ cx.save();cx.globalAlpha=alpha;cx.translate(0,lift);
+ cx.fillStyle=c;cx.globalAlpha=alpha*.16;cx.beginPath();cx.arc(p.x,p.y,18,0,7);cx.fill();cx.globalAlpha=alpha;
+ cx.beginPath();cx.arc(p.x,p.y,9,0,7);cx.fill();
+ if(isOk){cx.strokeStyle='#fff';cx.lineWidth=2;cx.lineCap=cx.lineJoin='round';cx.beginPath();cx.moveTo(p.x-4,p.y);cx.lineTo(p.x-1,p.y+3);cx.lineTo(p.x+4,p.y-3);cx.stroke()}
+ else{cx.fillStyle='#fff';cx.font='700 12px Inter';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('!',p.x,p.y+.5)}
+ cx.font='600 12px Inter, sans-serif';const tw=cx.measureText(text).width+16,side=W<600&&id!=='ingest'&&id!=='transform',
+  lx=side?(p.x+14+tw<W-4?p.x+14:Math.max(4,p.x-14-tw)):Math.min(Math.max(p.x-tw/2,4),W-tw-4),ly=side?p.y-11:p.y+(W<600?28:16);
+ cx.fillStyle=col('--bg');cx.strokeStyle=c;cx.lineWidth=1;cx.beginPath();cx.roundRect(lx,ly,tw,22,11);cx.fill();cx.stroke();
+ cx.fillStyle=c;cx.textAlign='left';cx.textBaseline='middle';cx.fillText(text,lx+8,ly+11.5);
+ cx.restore();cx.textBaseline='alphabetic'}
+const out=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);   // ease-out curve
+function draw(){
+ if(!W)return;
+ const now=performance.now(),dt=last?Math.min(now-last,250):0;last=now;
+ if(tourOn&&(running||still))clock+=dt;
+ const N=nodes(),line=col('--line'),g=col('--green'),red=col('--red'),inc=current();
+ cx.clearRect(0,0,W,H);
+ cx.lineWidth=2;cx.strokeStyle=line;
+ const curve=(a,b)=>{cx.beginPath();for(let i=0;i<=30;i++){const p=bez(a,b,i/30);i?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y)}cx.stroke()};
+ N.src.forEach(s=>curve(s,N.ing));curve(N.ing,N.tr);N.dst.forEach(d=>curve(N.tr,d));
+ cx.setLineDash([3,5]);cx.lineWidth=1.5;[N.ing,N.tr].forEach(n=>{cx.beginPath();cx.moveTo(N.mon.x,N.mon.y+22);cx.lineTo(n.x,n.y-40);cx.stroke()});cx.setLineDash([]);
+ const broken=inc&&inc.bad?inc.id:null,lag=broken==='monitor';
+ if(!still&&running&&Math.random()<(W<600?.22:.38))spawn();
+ parts=parts.filter(p=>{
+  const w=broken&&where[broken];
+  const blk=w&&!w.mon&&w.leg===p.leg&&(w.s===undefined||w.s===p.s)&&(w.d===undefined||w.d===p.d)&&p.t<wt(broken)&&p.t+p.v*1.5>=wt(broken);
+  if(!blk&&running)p.t+=p.v*(p.leg?1.3:1)*(lag?.35:1);
+  if(p.t>=1){if(p.leg===2)return false;p.leg++;p.t=0}
+  const[a,b]=segOf(N,p.leg,p.s,p.d),q=bez(a,b,p.t);
+  const dx=mouse.x-q.x,dy=mouse.y-q.y,dd=Math.hypot(dx,dy),pull=dd<100?(1-dd/100)*14:0;
+  p.ox+=((dd?dx/dd*pull:0)-p.ox)*.15;p.oy+=((dd?dy/dd*pull:0)-p.oy)*.15;
+  cx.fillStyle=blk?red:(p.leg===2?dests[p.d].ic.c:g);cx.globalAlpha=.9;cx.beginPath();cx.arc(q.x+p.ox,q.y+p.oy,p.leg===2?3:2.6,0,7);cx.fill();cx.globalAlpha=1;
+  return true});
+ // ring the stage that is broken (red) or just fixed (green)
+ // ring alpha follows the marker: eases in over 220 ms, crossfades red → green, eases out over the last 200 ms
+ const ringA=!inc?0:still?1:inc.bad?out(inc.k/220):(inc.k-BAD>OK-200?1-out((inc.k-BAD-(OK-200))/200):1);
+ const ring=id=>inc&&inc.id===id?{c:inc.bad?red:g,a:ringA}:null;
+ N.src.forEach((s,i)=>tile(s,i===0?ring('source'):null));tile(N.ing,ring('ingest'));tile(N.tr,ring('transform'));tile(N.mon,ring('monitor'));N.dst.forEach((d,i)=>tile(d,i===0?ring('warehouse'):null));
+ if(inc){const p=pos(N,inc.id),k=inc.k,m=still?1:0;
+  if(inc.bad){const a=m||out(k/220);marker(p,inc.err,red,false,a,(1-a)*4,inc.id)}
+  else{const f=k-BAD,x=m||out(f/200),o=f>OK-200?1-out((f-(OK-200))/200):1;   // crossfade red → green, then fade out
+   if(x<1)marker(p,inc.err,red,false,(1-x)*o,0,inc.id);
+   marker(p,inc.fix,col('--green-text'),true,x*o,(1-x)*3,inc.id)}}
+}
+function loop(){if(running){draw();requestAnimationFrame(loop)}else last=0}
+function setRun(){const r=!still&&visible&&!document.hidden;if(r&&!running){running=true;last=0;requestAnimationFrame(loop)}else if(!r)running=false}
+new ResizeObserver(size).observe(cv);
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&clock<0&&!tourOn)tourOn=true;setRun()},{threshold:.35}).observe(cv);
+document.addEventListener('visibilitychange',setRun);
+if(still){for(let i=0;i<36;i++){spawn();parts[i].t=Math.random();parts[i].leg=i%3}setInterval(()=>{if(!document.hidden&&visible)draw()},200)}
+setRun();
+document.fonts&&document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
